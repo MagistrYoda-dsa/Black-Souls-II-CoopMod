@@ -2,9 +2,6 @@
 
 Кооперативный сетевой мод для двоих игроков для **BLACK SOULS II** (RPG Maker VX Ace / RGSS3).
 
-> **Почему GitHub, а не Steam Workshop?**  
-> Для **BLACK SOULS II** (`App ID: 3855540`) в Steam не подключена Мастерская Steam (Steam Workshop), поэтому мод распространяется через GitHub Releases (ссылку можно прикрепить в разделе «Руководства» в Steam).
-
 > **Важно:** репозиторий содержит **только код мода**. Файлы оригинальной игры (`Data\Scripts.rvdata2`, графика, аудио и т. д.) не включены.
 
 ---
@@ -79,7 +76,7 @@
 ---
 
 ## English Summary
-Co-op multiplayer mod (`v1.0.9`) for **BLACK SOULS II** (RPG Maker VX Ace). Since Steam App ID `3855540` does not support Steam Workshop, download `CoopMod_v1.0.9_Steam_Release.zip` from [Releases](https://github.com/MagistrYoda-dsa/Black-Souls-II-CoopMod/releases/latest), extract it into the game folder next to `Game.exe`, and run `Install_CoopMod.bat`. It automatically unpacks `Game.rgss3a` with a backup (`Game.rgss3a.coop_bak`), keeps your original `Data\Scripts.rvdata2` untouched, and hooks `CoopMod\Loader.rvdata2` via `Game.ini`. Run `Uninstall_CoopMod.bat` to revert cleanly. The mod's in-game UI is currently in Russian. Both players must use matching game builds, and connect over Radmin VPN / ZeroTier / Hamachi or forwarded TCP port `24816`.
+Co-op multiplayer mod (`v1.0.9`) for **BLACK SOULS II** (RPG Maker VX Ace). Download `CoopMod_v1.0.9_Steam_Release.zip` from [Releases](https://github.com/MagistrYoda-dsa/Black-Souls-II-CoopMod/releases/latest), extract it into the game folder next to `Game.exe`, and run `Install_CoopMod.bat`. It automatically unpacks `Game.rgss3a` with a backup (`Game.rgss3a.coop_bak`), keeps your original `Data\Scripts.rvdata2` untouched, and hooks `CoopMod\Loader.rvdata2` via `Game.ini`. Run `Uninstall_CoopMod.bat` to revert cleanly. The mod's in-game UI is currently in Russian. Both players must use matching game builds, and connect over Radmin VPN / ZeroTier / Hamachi or forwarded TCP port `24816`.
 
 ## Лицензия
 Код мода распространяется по лицензии [MIT](LICENSE). BLACK SOULS II принадлежит правообладателям игры; мод не содержит игровых ассетов или скриптов оригинала.
