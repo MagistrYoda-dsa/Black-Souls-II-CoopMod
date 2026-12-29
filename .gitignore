@@ -1,0 +1,11 @@
+# User config & runtime logs
+CoopMod/config.txt
+CoopMod/coop.log
+CoopMod/coop_error.txt
+CoopMod/target_scripts.txt
+
+# Installer backups & game saves
+*.coop_bak
+*.coop_bak_*
+*.orig_bak
+Save*.rvdata2

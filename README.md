@@ -1,2 +1,85 @@
-# Black-Souls-II-CoopMod
-Co-op multiplayer mod for BLACK SOULS II (RPG Maker VX Ace / Steam &amp; Unpacked): synced world, ATB co-op battles, PvP duels, trading, chat, dialogues &amp; NG+.
+# CoopMod v1.0.9 — Кооперативный мультиплеер для BLACK SOULS II
+
+Кооперативный сетевой мод для двоих игроков для **BLACK SOULS II** (RPG Maker VX Ace / RGSS3).
+
+> **Почему GitHub, а не Steam Workshop?**  
+> Для **BLACK SOULS II** (`App ID: 3855540`) в Steam не подключена Мастерская Steam (Steam Workshop), поэтому мод распространяется через GitHub Releases (ссылку можно прикрепить в разделе «Руководства» в Steam).
+
+> **Важно:** репозиторий содержит **только код мода**. Файлы оригинальной игры (`Data\Scripts.rvdata2`, графика, аудио и т. д.) не включены.
+
+---
+
+## Возможности (v1.0.9)
+- **Совместное исследование мира:** синхронизация позиции и плавного движения напарника, рычагов/переключателей (`M5_SW`), событий на карте (`EV_POS`), костров и маршрутов (включая `V[8]` и `NG+`).
+- **Совместные ATB-бои:** участие обоих игроков + сюжетных союзников, синхронизация навыков, перезарядки (`cds`), безоткатных навыков (QuickSkill), ковенантов, состояний, трансформаций боссов и использования предметов клиента без расхода инвентаря хоста.
+- **Синхронизация сцен и локальных флагов:** изоляция локальных свитчей и переменных, сохранение имени героя клиента в Безымянном лесу (`CE 198`/`199`), баннеры H-сцен, уведомления о концовках и синхронный переход в `NG+`.
+- **Обмен (трейд):** передача предметов, оружия, брони и душ с подтверждением обеими сторонами.
+- **PvP-дуэли:** пошаговые/ATB дуэли на боевом экране игры с защитой от множителей сложности `NG+` (`dif_rate = 1.0`).
+- **Общение и интерфейс:** быстрый чат (`F7`), субтитры/окно и история диалогов NPC, компактный HUD напарника, кооп-меню (`F8`).
+- **Безопасные сохранения:** гостевые слоты автоматически очищаются перед сохранением, сохранения совместимы с одиночной игрой.
+
+**Язык интерфейса мода:** русский.  
+**Совместимость:** Steam-версия BLACK SOULS II (включая запакованный `Game.rgss3a`), DLsite и распакованные сборки (в т. ч. `RUS 0.5.8`).
+
+---
+
+## Скачать
+Актуальный архив для установки: **[Releases → CoopMod v1.0.9](https://github.com/MagistrYoda-dsa/Black-Souls-II-CoopMod/releases/latest)** (`CoopMod_v1.0.9_Steam_Release.zip`).
+
+- **SHA-256 (`CoopMod_v1.0.9_Steam_Release.zip`):** `08cf114a4d14d20a7488ce032a0d9e9af769abd37a87eaf91056a6ac966fc229`
+
+---
+
+## Установка (Windows)
+1. Откройте корневую папку игры (где лежат `Game.exe` и `Game.ini`):
+   - В Steam: ПКМ по **BLACK SOULS II** → *Управление → Посмотреть локальные файлы*.
+2. Распакуйте всё содержимое `CoopMod_v1.0.9_Steam_Release.zip` в папку игры.
+3. Запустите **`Install_CoopMod.bat`** (если папка защищена системой — от имени администратора).
+   - Если в Steam-папке присутствует шифрованный архив `Game.rgss3a`, установщик автоматически распакует его встроенным C#/.NET-распаковщиком и сохранит копию `Game.rgss3a.coop_bak`.
+   - Оригинальный `Game.ini` сохраняется в `Game.ini.coop_bak`, а `Data\Scripts.rvdata2` остаётся нетронутым — загрузчик `CoopMod\Loader.rvdata2` подхватывает родные скрипты игры (сохраняя перевод, DLC, QoL-моды и достижения Steam).
+4. Запускайте игру как обычно (через Steam или `Game.exe`).
+
+**Удаление:** запустите **`Uninstall_CoopMod.bat`** — он вернёт `Game.ini` и `Game.rgss3a` в исходное состояние. Ваши сохранения не удаляются.
+
+> Если вы выполняли **«Проверку целостности игровых файлов»** в Steam, повторно запустите `Install_CoopMod.bat` (Steam сбросит `Game.ini`).
+
+### Ручная установка / Linux / Steam Deck (Proton)
+Автоматический `.bat` с PowerShell может не сработать под Proton. В этом случае:
+1. Распакуйте `Game.rgss3a` (если есть) через любой RGSS3-распаковщик (например, `RPGMakerDecrypter`) и уберите/переименуйте `Game.rgss3a`.
+2. Скопируйте папку `CoopMod` рядом с `Game.exe`.
+3. В файле `Game.ini` замените значение `Scripts=...` на `Scripts=CoopMod\Loader.rvdata2` (без UTF-8 BOM).
+
+---
+
+## Как играть вдвоём по сети
+1. У обоих игроков должна быть **одинаковая версия/перевод игры** (оба на Steam-сборке или оба с одинаковым русификатором/модами).
+2. Подключитесь к одной виртуальной сети (**Radmin VPN**, **ZeroTier** или **Hamachi**), либо пробросьте порт **TCP `24816`** на роутере хоста и разрешите `Game.exe` в Брандмауэре Windows.
+3. **Хост (Игрок 1):** `Game.exe` → *«Кооп: Создать (Хост)»* → Новая игра или Загрузить сохранение. Вверху отображаются ваш IP и порт (`24816`).
+4. **Клиент (Игрок 2):** `Game.exe` → *«Кооп: Подключиться»* → введите IP хоста (работает `Ctrl+V`) → *«Подключиться!»*.
+
+При первом запуске мод автоматически создаёт `CoopMod/config.txt`.
+
+---
+
+## Управление в игре
+| Клавиша | Действие |
+| :--- | :--- |
+| **F5** | Принять приглашение: вступить в бой / принять PvP-дуэль / открыть трейд (если у обоих включён PvP и вы рядом — начать дуэль) |
+| **F6** | Телепортироваться к другу / перейти на сцену концовки |
+| **F7** | Открыть быстрый чат (`Enter` — отправить, `Esc` — закрыть) |
+| **F8** | Кооп-меню (обмен, PvP, авто-вход в бой, общий СЕН, диалоги NPC, HUD, пересинхронизация) |
+
+---
+
+## Структура репозитория и прозрачность
+- `CoopMod/00_json.rb` – `08_pvp.rb` — исходный код мода (Ruby 1.9.2 / RGSS3).
+- `CoopMod/Loader.rvdata2` — бинарный RGSS3-загрузчик (`854` байта), исходный код которого опубликован 1-в-1 в [`tools/loader_source.rb`](tools/loader_source.rb).
+- `CoopMod/install_helper.ps1`, `Install_CoopMod.bat`, `Uninstall_CoopMod.bat` — открытые скрипты установки/удаления и распаковки `Game.rgss3a`.
+
+---
+
+## English Summary
+Co-op multiplayer mod (`v1.0.9`) for **BLACK SOULS II** (RPG Maker VX Ace). Since Steam App ID `3855540` does not support Steam Workshop, download `CoopMod_v1.0.9_Steam_Release.zip` from [Releases](https://github.com/MagistrYoda-dsa/Black-Souls-II-CoopMod/releases/latest), extract it into the game folder next to `Game.exe`, and run `Install_CoopMod.bat`. It automatically unpacks `Game.rgss3a` with a backup (`Game.rgss3a.coop_bak`), keeps your original `Data\Scripts.rvdata2` untouched, and hooks `CoopMod\Loader.rvdata2` via `Game.ini`. Run `Uninstall_CoopMod.bat` to revert cleanly. The mod's in-game UI is currently in Russian. Both players must use matching game builds, and connect over Radmin VPN / ZeroTier / Hamachi or forwarded TCP port `24816`.
+
+## Лицензия
+Код мода распространяется по лицензии [MIT](LICENSE). BLACK SOULS II принадлежит правообладателям игры; мод не содержит игровых ассетов или скриптов оригинала.
